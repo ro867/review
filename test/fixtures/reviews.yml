@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  shop: one
+  evaluation: false
+  comment: MyText
+
+two:
+  user: two
+  shop: two
+  evaluation: false
+  comment: MyText
