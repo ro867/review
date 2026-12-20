@@ -1,6 +1,17 @@
 <h1><%= @shop.name %> のレビュー</h1>
 
-<%= from_with model: [@shop, @review] do |f| %>
+<% if @review.errors.any? %>
+  <div>
+    <p>入力内容を確認してください</p>
+    <ul>
+      <% @review.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: [@shop, @review] do |f| %>
     <div>
       <%= f.label :evaluation, "おすすめ？" %>
       <%= f.select :evaluation, [["おすすめ", true], ["おすすめしない", false]] %>
@@ -13,3 +24,5 @@
 
     <%= f.submit "レビューを投稿する" %>
 <% end %>
+
+<%= link_to "お店一覧に戻る", shops_path %>
