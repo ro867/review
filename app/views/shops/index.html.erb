@@ -13,3 +13,5 @@
 <% else %>
   <p>まだお店が登録されていません</p>
 <% end %>
+
+<%= button_to "ログアウト", destroy_user_session_path, method: :delete %>
