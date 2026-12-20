@@ -5,7 +5,7 @@
 <% if @shops.any? %>
   <% @shops.each do |shop| %>
     <div>
-      <h2><%= shop.name %></h2>
+      <h2><%= link_to shop.name, shop_path(shop) %></h2>
       <p><%= shop.prefecture %></p>
       <p><%= shop.address %></p>
     </div>
