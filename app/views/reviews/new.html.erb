@@ -1,0 +1,15 @@
+<h1><%= @shop.name %> のレビュー</h1>
+
+<%= from_with model: [@shop, @review] do |f| %>
+    <div>
+      <%= f.label :evaluation, "おすすめ？" %>
+      <%= f.select :evaluation, [["おすすめ", true], ["おすすめしない", false]] %>
+    </div>
+
+    <div>
+      <%= f.label :comment, "理由・感想" %>
+      <%= f.text_area :comment %>
+    </div>
+
+    <%= f.submit "レビューを投稿する" %>
+<% end %>
