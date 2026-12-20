@@ -2,6 +2,36 @@
 
 <p>都道府県: <%= @shop.prefecture %></p>
 
-<p>住所: <%= @shop.address %></p>
+<p>住所: <%= @shop.address %><p/>
+
+<%= link_to "レビューを書く", new_shop_review_path(@shop) %>
 
 <%= link_to "お店一覧に戻る", shops_path %>
+
+<hr>
+
+<h2>お店の評価</h2>
+
+<p>おすすめ率: <%= @recommend_rate %>%</p>
+<p>レビュー件数: <%= @review_count %>件</p>
+
+<h3>レビュー一覧</h3>
+
+<% @shop.reviews.each do |review| %>
+  <div>
+    <p>投稿者: <%= review.user.email %></p>
+    <p>
+      評価:
+      <%= review.evaluation ? "おすすめ" : "おすすめしない" %>
+    </p>
+
+    <p>理由: <%= review.comment %></p>
+
+    <% if user_signed_in? && review.user == current_user %>
+      <%= link_to "編集", edit_shop_review_path(@shop, review) %>
+
+      <%= button_to "削除", shop_review_path(@shop, review), method: :delete %>
+    <% end %>
+  </div>
+  <hr>
+<% end %>

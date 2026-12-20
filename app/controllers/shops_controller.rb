@@ -19,6 +19,16 @@ class ShopsController < ApplicationController
 
   def show
     @shop = Shop.find(params[:id])
+
+    @reviews = @shop.reviews
+    @review_count = @reviews.count
+    @recommend_count = @reviews.where(evaluation: true).count
+
+    @recommend_rate = if @review_count.zero?
+                        0
+                      else
+                        (@recommend_count.to_f / @review_count * 100).round
+                      end
   end
 
   private

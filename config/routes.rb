@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
   devise_for :users
   resources :shops, only: %i[index new create show] do
-    resources :reviews, only: %i[new create]
+    resources :reviews, only: %i[new create edit update destroy]
   end
   # devise_for :users
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
