@@ -1,0 +1,31 @@
+<h1>お店を登録する</h1>
+
+<% if @shop.errors.any? %>
+  <div>
+    <h3>入力内容にエラーがあります</h3>
+    <ul>
+      <% @shop.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: @shop do |f| %>
+  <div>
+    <%= f.label :name, "店名" %>
+    <%= f.text_field :name %>
+  </div>
+
+  <div>
+    <%= f.label :prefecture, "都道府県" %>
+    <%= f.text_field :prefecture %>
+  </div>
+
+  <div>
+    <%= f.label :address, "住所" %>
+    <%= f.text_area :address %>
+  </div>
+
+  <%= f.submit "登録する" %>
+<% end %>

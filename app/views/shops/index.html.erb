@@ -1,0 +1,17 @@
+
+
+<h1>お店一覧</h1>
+
+<% if @shops.any? %>
+  <% @shops.each do |shop| %>
+    <div>
+      <h2><%= link_to shop.name, shop_path(shop) %></h2>
+      <p><%= shop.prefecture %></p>
+      <p><%= shop.address %></p>
+    </div>
+  <% end %>
+<% else %>
+  <p>まだお店が登録されていません</p>
+<% end %>
+
+<%= button_to "ログアウト", destroy_user_session_path, method: :delete %>
