@@ -9,6 +9,8 @@ class ShopsController < ApplicationController
 
   def create
     @shop = Shop.new(shop_params)
+    if @shop.save
+      redirect_to shops_path, notice: 'お店の登録が完了しました'
 
     if @shop.save
       redirect_to shops_path, notice: "お店の登録が完了しました"
@@ -36,4 +38,6 @@ class ShopsController < ApplicationController
   def shop_params
     params.require(:shop).permit(:name, :prefecture, :address)
   end
+
+end
 end
