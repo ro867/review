@@ -11,9 +11,26 @@ class ShopsController < ApplicationController
     @shop = Shop.new(shop_params)
     if @shop.save
       redirect_to shops_path, notice: 'お店の登録が完了しました'
+
+    if @shop.save
+      redirect_to shops_path, notice: "お店の登録が完了しました"
     else
       render :new, status: :unprocessable_entity
     end
+  end
+
+  def show
+    @shop = Shop.find(params[:id])
+
+    @reviews = @shop.reviews
+    @review_count = @reviews.count
+    @recommend_count = @reviews.where(evaluation: true).count
+
+    @recommend_rate = if @review_count.zero?
+                        0
+                      else
+                        (@recommend_count.to_f / @review_count * 100).round
+                      end
   end
 
   private
@@ -22,4 +39,5 @@ class ShopsController < ApplicationController
     params.require(:shop).permit(:name, :prefecture, :address)
   end
 
+end
 end
