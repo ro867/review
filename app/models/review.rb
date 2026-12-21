@@ -3,5 +3,6 @@ class Review < ApplicationRecord
   belongs_to :shop
 
   validates :comment, presence: true
+  validates :evaluation, inclusion: { in: [true, false] }
   validates :shop_id, uniqueness: { scope: :user_id }
 end
