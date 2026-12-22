@@ -8,8 +8,22 @@
         placeholder: "店名を入力してください" %>
   </div>
 
+  <div>
+    <%= f.label :prefecture, "都道府県で検索" %>
+    <%= f.select :prefecture,
+      options_for_select(
+        Shop.distinct.pluck(:prefecture).compact.sort,
+        params[:prefecture]
+        ),
+        include_blank: "すべての都道府県" %>
+  </div>
+
   <%= f.submit "検索" %>
 <% end %>
+
+<hr>
+
+<%= link_to "お店を登録する", new_shop_path %>
 
 <hr>
 
