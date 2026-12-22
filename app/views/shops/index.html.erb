@@ -1,14 +1,26 @@
-
-
 <h1>お店一覧</h1>
+
+<%= form_with url: shops_path, method: :get do |f| %>
+  <div>
+    <%= f.label :name, "店名で検索" %>
+    <%= f.text_field :name,
+        value: params[:name],
+        placeholder: "店名を入力してください" %>
+  </div>
+
+  <%= f.submit "検索" %>
+<% end %>
+
+<hr>
 
 <% if @shops.any? %>
   <% @shops.each do |shop| %>
     <div>
       <h2><%= link_to shop.name, shop_path(shop) %></h2>
-      <p><%= shop.prefecture %></p>
-      <p><%= shop.address %></p>
+      <p>都道府県: <%= shop.prefecture %></p>
+      <p>住所: <%= shop.address %></p>
     </div>
+    <hr>
   <% end %>
 <% else %>
   <p>まだお店が登録されていません</p>
