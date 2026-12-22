@@ -1,6 +1,14 @@
 class ShopsController < ApplicationController
   def index
     @shops = Shop.all
+
+    if params[:name].present?
+      @shops = @shops.where("name LIKE ?", "%#{params[:name]}%")
+    end
+
+    if params[:prefecture].present?
+      @shops = @shop.where(prefecture: params[:prefecture])
+    end
   end
 
   def new
