@@ -7,7 +7,7 @@ class ShopsController < ApplicationController
     end
 
     if params[:prefecture].present?
-      @shops = @shop.where(prefecture: params[:prefecture])
+      @shops = @shops.where(prefecture: params[:prefecture])
     end
   end
 
