@@ -21,10 +21,22 @@
   <%= f.submit "検索" %>
 <% end %>
 
-<hr>
+<div class="user-menu">
+  <% if user_signed_in? %>
+    <p>ログイン中: <%= current_user.email %></p>
+    <%= button_to "ログアウト",
+        destroy_user_session_path,
+        method: :delete %>
+  <% else %>
+    <%= link_to "ログイン", new_user_session_path %>
+    <%= link_to "新規登録", new_user_registration_path %>
+  <% end %>
+</div>
 
-<%= link_to "お店を登録する", new_shop_path %>
-
+<br>
+<% if user_signed_in? %>
+  <%= link_to "お店を登録する", new_shop_path %>
+<% end %>
 <hr>
 
 <% if @shops.any? %>
@@ -39,5 +51,3 @@
 <% else %>
   <p>まだお店が登録されていません</p>
 <% end %>
-
-<%= button_to "ログアウト", destroy_user_session_path, method: :delete %>
